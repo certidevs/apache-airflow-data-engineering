@@ -21,5 +21,7 @@ for k, v in b.import_errors.items():
 
 # === Publicar solo en verde y volver atrás ===
 
+# Estas dos van en tu propio repositorio de GitHub, el que publica tus DAG.
+# No las ejecutes en la carpeta del curso: desharían su último cambio.
 git revert HEAD
 git push origin main
