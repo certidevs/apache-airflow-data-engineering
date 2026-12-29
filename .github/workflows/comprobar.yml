@@ -1,0 +1,75 @@
+name: comprobar
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+env:
+  AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+  AIRFLOW__CORE__UNIT_TEST_MODE: "true"
+
+jobs:
+  comprobar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Instalar uv
+        uses: astral-sh/setup-uv@v10.4.2
+
+      - name: Instalar las bibliotecas
+        run: uv sync --group comprobacion
+
+      - name: Descargar los datos de Brújula
+        run: uv run python datos/descargar.py
+
+      - name: Comprobar sintaxis de todos los scripts Python
+        run: uv run python -m compileall -q -x '\.venv/|datos/brujula' .
+
+      - name: Comprobar reglas AIR con ruff en plantillas y soluciones
+        run: |
+          uv run ruff check plantillas/ --select AIR30,AIR31
+          uv run ruff check ./*/practicas/soluciones/ --select AIR30,AIR31
+
+      - name: Probar las plantillas y preparar.py con pytest
+        run: uv run pytest -v --tb=short
+
+      - name: Probar las lecciones de testing de DAG
+        env:
+          AIRFLOW_HOME: /tmp/airflow_ci
+          AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: sqlite:////tmp/airflow_ci/airflow.db
+          BRUJULA_DATOS: ${{ github.workspace }}/datos
+        run: |
+          mkdir -p /tmp/airflow_ci
+          uv run pytest \
+            10-cicd-testing/01-testing-dags/tests/test_carga.py \
+            10-cicd-testing/01-testing-dags/tests/test_postgres_mock.py \
+            -v --tb=short
+
+      - name: Ejecutar las soluciones de las prácticas
+        env:
+          AIRFLOW_HOME: /tmp/airflow_practicas
+          AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: sqlite:////tmp/airflow_practicas/airflow.db
+          BRUJULA_DATOS: ${{ github.workspace }}/datos
+        run: |
+          mkdir -p /tmp/airflow_practicas
+          while IFS= read -r solucion; do
+            echo "::group::$solucion"
+            uv run python "$solucion"
+            echo "::endgroup::"
+          done < <(find . -path '*/practicas/soluciones/practica_*.py' | sort)
+
+      - name: Confirmar que los enunciados de las prácticas fallan antes de resolverlos
+        env:
+          AIRFLOW_HOME: /tmp/airflow_practicas
+          AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: sqlite:////tmp/airflow_practicas/airflow.db
+          BRUJULA_DATOS: ${{ github.workspace }}/datos
+        run: |
+          while IFS= read -r practica; do
+            if uv run python "$practica" > /dev/null 2>&1; then
+              echo "ERROR: el enunciado $practica pasó sin resolverlo"
+              exit 1
+            fi
+            echo "OK (falla hasta resolver): $practica"
+          done < <(find . -path '*/practicas/practica_*.py' | sort)

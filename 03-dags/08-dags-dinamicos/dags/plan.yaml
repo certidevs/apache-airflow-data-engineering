@@ -1,0 +1,4 @@
+ficheros:
+  - pedidos.csv
+  - lineas_pedido.csv
+  - productos.csv

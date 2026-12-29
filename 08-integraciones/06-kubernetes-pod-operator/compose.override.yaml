@@ -1,0 +1,18 @@
+services:
+  api-server:
+    build: .
+    image: brujula-airflow-k8s:3.4.1
+  scheduler:
+    build: .
+    image: brujula-airflow-k8s:3.4.1
+    volumes:
+      - ./kube:/opt/airflow/kube:ro
+  dag-processor:
+    build: .
+    image: brujula-airflow-k8s:3.4.1
+  triggerer:
+    build: .
+    image: brujula-airflow-k8s:3.4.1
+networks:
+  default:
+    name: brujula-k8s

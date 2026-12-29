@@ -1,0 +1,21 @@
+version: 2
+
+sources:
+  - name: brujula
+    schema: public
+    tables:
+      - name: ventas
+
+models:
+  - name: ventas_por_dia
+    columns:
+      - name: dia
+        data_tests:
+          - not_null
+          - unique
+  - name: ventas_por_canal
+    columns:
+      - name: canal
+        data_tests:
+          - not_null
+          - unique

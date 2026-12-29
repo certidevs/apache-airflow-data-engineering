@@ -1,0 +1,36 @@
+x-airflow-s3: &airflow-s3
+  build: .
+  image: brujula-airflow-s3:3.4.1
+  environment:
+    AIRFLOW_CONN_AWS_DEFAULT: "aws://brujula:brujula-secreto@/?endpoint_url=\
+      http%3A%2F%2Fseaweedfs%3A8333&region_name=us-east-1"
+  depends_on:
+    seaweedfs:
+      condition: service_started
+
+services:
+  seaweedfs:
+    image: chrislusf/seaweedfs:4.59
+    command: mini -dir=/data -s3.config=/etc/seaweedfs/s3.json
+    configs:
+      - source: s3
+        target: /etc/seaweedfs/s3.json
+    volumes:
+      - almacen:/data
+  api-server:
+    <<: *airflow-s3
+  scheduler:
+    <<: *airflow-s3
+  dag-processor:
+    <<: *airflow-s3
+  triggerer:
+    <<: *airflow-s3
+
+configs:
+  s3:
+    content: '{"identities": [{"name": "brujula",
+      "credentials": [{"accessKey": "brujula", "secretKey": "brujula-secreto"}],
+      "actions": ["Admin", "Read", "Write", "List", "Tagging"]}]}'
+
+volumes:
+  almacen:

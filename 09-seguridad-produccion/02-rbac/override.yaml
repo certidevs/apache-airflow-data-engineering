@@ -1,0 +1,4 @@
+services:
+  api-server:
+    environment:
+      AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_USERS: "admin:admin,ana:viewer,luis:user"

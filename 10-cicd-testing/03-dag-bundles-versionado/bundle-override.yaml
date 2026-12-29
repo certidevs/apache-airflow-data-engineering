@@ -1,0 +1,26 @@
+# Sobrescritura de Compose para añadir GitDagBundle junto a LocalDagBundle
+x-airflow-bundles: &airflow-bundles
+  environment:
+    AIRFLOW__DAG_PROCESSOR__DAG_BUNDLE_CONFIG_LIST: >-
+      [{"name":"dags-folder",
+        "classpath":"airflow.dag_processing.bundles.local.LocalDagBundle",
+        "kwargs":{"path":"/opt/airflow/dags"}},
+       {"name":"brujula-git",
+        "classpath":"airflow.providers.git.bundles.git.GitDagBundle",
+        "kwargs":{"repo_url":"file:///opt/airflow/repo-dags.git",
+                  "tracking_ref":"main","refresh_interval":15}}]
+    AIRFLOW__DAG_PROCESSOR__BUNDLE_REFRESH_CHECK_INTERVAL: "5"
+  volumes:
+    - ./repo-dags.git:/opt/airflow/repo-dags.git:ro
+  configs:
+    - source: gitconfig
+      target: /home/airflow/.gitconfig
+      mode: 0444
+
+configs:
+  claves:
+    content: '{"admin": "brujula"}'
+  gitconfig:
+    content: |
+      [safe]
+        directory = /opt/airflow/repo-dags.git

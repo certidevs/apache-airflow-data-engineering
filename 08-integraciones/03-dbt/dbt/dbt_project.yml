@@ -1,0 +1,5 @@
+name: brujula
+version: "1.0.0"
+config-version: 2
+profile: brujula
+model-paths: ["models"]

@@ -1,0 +1,31 @@
+# Lo que comparten las cuatro piezas de Airflow para subir los registros
+x-registros-remotos: &remoto
+  environment:
+    AIRFLOW__LOGGING__REMOTE_LOGGING: "True"
+    AIRFLOW__LOGGING__REMOTE_BASE_LOG_FOLDER: s3://airflow-logs
+    AIRFLOW__LOGGING__REMOTE_LOG_CONN_ID: logs_s3
+    AIRFLOW_CONN_LOGS_S3: '{"conn_type": "aws", "login": "brujula", "password": "cumbre_local", "extra": {"endpoint_url": "http://seaweedfs:8333"}}'
+  depends_on:
+    seaweedfs:
+      condition: service_healthy
+
+services:
+  seaweedfs:
+    image: chrislusf/seaweedfs:4.59
+    command: server -dir=/data -s3
+    environment:
+      AWS_ACCESS_KEY_ID: brujula
+      AWS_SECRET_ACCESS_KEY: cumbre_local
+    volumes:
+      - seaweedfs:/data
+    healthcheck:
+      test: ["CMD", "curl", "-s", "-o", "/dev/null", "http://localhost:8333"]
+      start_period: 60s
+      start_interval: 2s
+  api-server: *remoto
+  scheduler: *remoto
+  dag-processor: *remoto
+  triggerer: *remoto
+
+volumes:
+  seaweedfs:

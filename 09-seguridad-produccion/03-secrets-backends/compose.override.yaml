@@ -1,0 +1,24 @@
+# Lo que comparten las cuatro piezas de Airflow para consultar Vault
+x-vault: &con-vault
+  environment:
+    AIRFLOW__SECRETS__BACKEND: airflow.providers.hashicorp.secrets.vault.VaultBackend
+    AIRFLOW__SECRETS__BACKEND_KWARGS: '{"url": "http://vault:8200", "token": "brujula"}'
+  depends_on:
+    vault:
+      condition: service_healthy
+
+services:
+  vault:
+    image: hashicorp/vault:1.21.0
+    command: server -dev -dev-root-token-id=brujula -dev-listen-address=0.0.0.0:8200
+    environment:
+      VAULT_ADDR: http://127.0.0.1:8200
+      VAULT_TOKEN: brujula
+    healthcheck:
+      test: ["CMD", "vault", "status"]
+      start_period: 30s
+      start_interval: 2s
+  api-server: *con-vault
+  scheduler: *con-vault
+  dag-processor: *con-vault
+  triggerer: *con-vault

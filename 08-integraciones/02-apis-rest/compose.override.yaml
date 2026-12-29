@@ -1,0 +1,7 @@
+services:
+  api-mock:
+    image: python:3.13-slim
+    command: python /api/servidor.py
+    volumes:
+      - ./api:/api:ro
+      - ./datos:/datos:ro

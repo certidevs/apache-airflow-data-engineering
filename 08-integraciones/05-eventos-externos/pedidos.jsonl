@@ -1,0 +1,15 @@
+{"pedido_id":53392,"dia":"2025-03-10","canal":"Web","estado":"Entregado","importe":25.90}
+{"pedido_id":53393,"dia":"2025-03-10","canal":"App","estado":"Entregado","importe":179.95}
+{"pedido_id":53394,"dia":"2025-03-10","canal":"Web","estado":"Entregado","importe":57.85}
+{"pedido_id":53395,"dia":"2025-03-10","canal":"Web","estado":"Entregado","importe":222.30}
+{"pedido_id":53396,"dia":"2025-03-10","canal":"App","estado":"Entregado","importe":93.24}
+{"pedido_id":53397,"dia":"2025-03-10","canal":"Web","estado":"Entregado","importe":42.05}
+{"pedido_id":53399,"dia":"2025-03-10","canal":"App","estado":"Entregado","importe":60.80}
+{"pedido_id":53401,"dia":"2025-03-11","canal":"Web","estado":"Entregado","importe":172.80}
+{"pedido_id":53402,"dia":"2025-03-11","canal":"Web","estado":"Entregado","importe":53.85}
+{"pedido_id":53403,"dia":"2025-03-11","canal":"App","estado":"Entregado","importe":119.50}
+{"pedido_id":53405,"dia":"2025-03-11","canal":"Web","estado":"Entregado","importe":277.20}
+{"pedido_id":53406,"dia":"2025-03-11","canal":"Web","estado":"Entregado","importe":119.80}
+{"pedido_id":53407,"dia":"2025-03-11","canal":"App","estado":"Entregado","importe":249.00}
+{"pedido_id":53398,"dia":"2025-03-10","canal":"Tienda","estado":"Entregado","importe":24.90}
+{"pedido_id":53404,"dia":"2025-03-11","canal":"Web","estado":"Devuelto","importe":366.20}

@@ -1,0 +1,22 @@
+{
+  "title": "Salud de Airflow",
+  "uid": "brujula-salud",
+  "refresh": "5s",
+  "time": {"from": "now-5m", "to": "now"},
+  "panels": [
+    {"id": 1, "title": "Latidos del scheduler en el último minuto", "type": "timeseries",
+     "gridPos": {"h": 8, "w": 12, "x": 0, "y": 0},
+     "targets": [{"refId": "A", "expr": "increase(airflow_scheduler_heartbeat[1m])", "legendFormat": "latidos"}]},
+    {"id": 2, "title": "Tareas en marcha y en espera", "type": "timeseries",
+     "gridPos": {"h": 8, "w": 12, "x": 12, "y": 0},
+     "targets": [
+       {"refId": "A", "expr": "airflow_executor_running_tasks", "legendFormat": "en marcha"},
+       {"refId": "B", "expr": "airflow_pool_scheduled_slots_default_pool", "legendFormat": "esperando hueco"}]},
+    {"id": 3, "title": "Tareas fallidas desde el arranque", "type": "timeseries",
+     "gridPos": {"h": 8, "w": 12, "x": 0, "y": 8},
+     "targets": [{"refId": "A", "expr": "airflow_ti_failures", "legendFormat": "fallos"}]},
+    {"id": 4, "title": "Segundos que cuesta leer cada fichero", "type": "timeseries",
+     "gridPos": {"h": 8, "w": 12, "x": 12, "y": 8},
+     "targets": [{"refId": "A", "expr": "label_replace({__name__=~\"airflow_dag_processing_last_duration_dags_folder_.+\", quantile=\"0.5\"}, \"fichero\", \"$1\", \"__name__\", \"airflow_dag_processing_last_duration_dags_folder_(.+)\")", "legendFormat": "{{fichero}}"}]}
+  ]
+}

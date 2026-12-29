@@ -1,0 +1,33 @@
+[project]
+name = "apache-airflow-data-engineering"
+version = "0.1.0"
+description = "Código, datos y prácticas del curso de Apache Airflow"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "apache-airflow[http,postgres,standard]==3.4.1",
+    "apache-airflow-providers-common-sql>=3.2",
+    "apache-airflow-providers-git>=1.1",
+    "pendulum>=3.0",
+    "pyyaml>=6.0",
+    "requests>=2.32",
+]
+
+[dependency-groups]
+comprobacion = [
+    "pytest>=8.3",
+    "ruff>=0.11",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["plantillas", "tests"]
+
+[tool.ruff]
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["AIR30", "AIR31"]

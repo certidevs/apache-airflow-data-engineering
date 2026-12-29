@@ -1,0 +1,4 @@
+services:
+  dag-processor:
+    environment:
+      AIRFLOW__DAG_PROCESSOR__REFRESH_INTERVAL: "300"

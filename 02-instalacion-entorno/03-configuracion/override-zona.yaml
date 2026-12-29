@@ -1,0 +1,4 @@
+services:
+  dag-processor:
+    environment:
+      AIRFLOW__CORE__DEFAULT_TIMEZONE: Europe/Madrid

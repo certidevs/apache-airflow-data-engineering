@@ -1,0 +1,19 @@
+# Añadido para dbt: la imagen con dbt y la carpeta del proyecto
+x-airflow-dbt: &airflow-dbt
+  build: .
+  image: brujula-airflow-dbt:3.4.1
+  environment:
+    BRUJULA_PASSWORD: cumbre_local
+    AIRFLOW__CORE__DAGBAG_IMPORT_TIMEOUT: "120"
+  volumes:
+    - ./dbt:/opt/airflow/dbt
+
+services:
+  api-server:
+    <<: *airflow-dbt
+  scheduler:
+    <<: *airflow-dbt
+  dag-processor:
+    <<: *airflow-dbt
+  triggerer:
+    <<: *airflow-dbt

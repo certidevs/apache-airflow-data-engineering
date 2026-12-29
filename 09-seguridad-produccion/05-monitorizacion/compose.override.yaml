@@ -1,0 +1,35 @@
+# Lo que necesitan las cuatro piezas de Airflow para enviar sus métricas
+x-metricas: &metricas
+  AIRFLOW__METRICS__STATSD_ON: "True"
+  AIRFLOW__METRICS__STATSD_HOST: statsd-exporter
+  AIRFLOW__METRICS__STATSD_PORT: "9125"
+
+services:
+  statsd-exporter:
+    image: prom/statsd-exporter:v0.31.0
+    ports:
+      - "127.0.0.1:9102:9102"
+  prometheus:
+    image: prom/prometheus:v3.17.0
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "127.0.0.1:9090:9090"
+  grafana:
+    image: grafana/grafana:13.4.1
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: brujula
+    volumes:
+      - ./grafana:/etc/grafana/provisioning:ro
+    ports:
+      - "127.0.0.1:3000:3000"
+  api-server:
+    environment: *metricas
+  scheduler:
+    environment:
+      <<: *metricas
+      AIRFLOW__CORE__PARALLELISM: 2
+  dag-processor:
+    environment: *metricas
+  triggerer:
+    environment: *metricas

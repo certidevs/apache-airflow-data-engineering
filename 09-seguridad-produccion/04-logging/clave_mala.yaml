@@ -1,0 +1,4 @@
+services:
+  scheduler:
+    environment:
+      AIRFLOW_CONN_LOGS_S3: '{"conn_type": "aws", "login": "brujula", "password": "otra_clave", "extra": {"endpoint_url": "http://seaweedfs:8333"}}'

@@ -1,0 +1,14 @@
+# La conexión que usan las cuatro piezas de Airflow para mandar correo
+x-correo: &correo
+  environment:
+    AIRFLOW_CONN_SMTP: "smtp://mailpit:1025?disable_tls=true&disable_ssl=true"
+
+services:
+  mailpit:
+    image: axllent/mailpit:v1.30
+    ports:
+      - "127.0.0.1:8025:8025"
+  api-server: *correo
+  scheduler: *correo
+  dag-processor: *correo
+  triggerer: *correo

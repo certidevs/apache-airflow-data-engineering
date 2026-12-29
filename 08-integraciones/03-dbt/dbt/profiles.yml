@@ -1,0 +1,12 @@
+brujula:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: postgres
+      port: 5432
+      user: brujula
+      password: "{{ env_var('BRUJULA_PASSWORD') }}"
+      dbname: brujula
+      schema: analytics
+      threads: 4

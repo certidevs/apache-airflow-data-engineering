@@ -1,0 +1,23 @@
+airflowVersion: "3.4.1"
+defaultAirflowTag: "3.4.1"
+executor: KubernetesExecutor
+
+# Las claves y la conexión salen de secretos que ya existen en el clúster
+apiSecretKeySecretName: airflow-claves
+jwtSecretName: airflow-claves
+fernetKeySecretName: airflow-claves
+data:
+  metadataSecretName: airflow-base
+
+# Ni la base de datos del chart ni Redis
+postgresql:
+  enabled: false
+redis:
+  enabled: false
+
+dags:
+  gitSync:
+    enabled: true
+    repo: https://github.com/apache/airflow.git
+    branch: "3.4.1"
+    subPath: airflow-core/src/airflow/example_dags

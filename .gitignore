@@ -1,0 +1,42 @@
+# Entornos de Python y caché
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Variables locales y credenciales
+.env
+*.pem
+*.key
+
+# Base temporal de Airflow para pruebas locales
+.airflow_test/
+airflow_home/
+airflow.db
+airflow.db-journal
+airflow.db-wal
+airflow.db-shm
+airflow.cfg
+simple_auth_manager_passwords.json.generated
+standalone.log
+logs/
+
+# Datos descargados (se recuperan con datos/descargar.py)
+datos/brujula-apache-airflow.zip
+datos/brujula-apache-airflow/
+datos/*.csv
+datos/canales/
+datos/rotos/
+datos/LEEME.txt
+datos/.leccion.json
+
+# Lo que crean las lecciones de Git y de Astro CLI
+datos/trabajo-git/
+datos/brujula-astro/
+
+# Archivos del sistema y del editor
+.DS_Store
+.vscode/
+.idea/
+/trabajo/

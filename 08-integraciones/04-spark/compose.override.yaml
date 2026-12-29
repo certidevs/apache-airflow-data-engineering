@@ -1,0 +1,45 @@
+services:
+  api-server:
+    build: .
+    image: brujula-airflow-spark:3.4.1
+  scheduler:
+    build: .
+    image: brujula-airflow-spark:3.4.1
+  dag-processor:
+    build: .
+    image: brujula-airflow-spark:3.4.1
+  triggerer:
+    build: .
+    image: brujula-airflow-spark:3.4.1
+  spark-master:
+    image: apache/spark:4.3.0-java21-python3
+    command: >
+      /opt/spark/bin/spark-class org.apache.spark.deploy.master.Master
+      --host spark-master --port 7077 --webui-port 8080
+    ports:
+      - "127.0.0.1:8090:8080"
+  spark-worker:
+    image: apache/spark:4.3.0-java21-python3
+    command: >
+      /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker
+      spark://spark-master:7077 --cores 2 --memory 2g --work-dir /tmp/trabajo-spark
+    depends_on:
+      - spark-master
+    volumes:
+      - ./datos:/opt/airflow/datos:ro
+      - ./trabajo:/opt/airflow/trabajo
+  spark-connect:
+    image: apache/spark:4.3.0-java21-python3
+    command: >
+      /opt/spark/bin/spark-submit
+      --class org.apache.spark.sql.connect.service.SparkConnectServer
+      --master spark://spark-master:7077
+      --conf spark.cores.max=1 --conf spark.executor.memory=1g
+    depends_on:
+      - spark-master
+    ports:
+      - "127.0.0.1:15002:15002"
+      - "127.0.0.1:8085:4040"
+    volumes:
+      - ./datos:/opt/airflow/datos:ro
+      - ./trabajo:/opt/airflow/trabajo

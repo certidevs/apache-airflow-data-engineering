@@ -1,0 +1,4 @@
+services:
+  scheduler:
+    environment:
+      AIRFLOW__CORE__PARALLELISM: "2"
